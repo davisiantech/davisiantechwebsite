@@ -48,6 +48,8 @@ The current Instagram images and feed data are included. The hourly workflow has
 - In the `davisiantech/davisiantechwebsite` preview repository, it mirrors the public feed and image assets already published by Gary's current site. No Instagram secret is required in the preview.
 - In the `garysputtergolf/garyswebsite` production repository, it uses the same Instagram Graph API script and secrets as the current site.
 
+The production script now attempts token renewal on every successful fetch, including when there are no new posts, and keeps the previous feed if a new image cannot be downloaded.
+
 For a different production repository using direct Instagram updates, adapt the workflow's repository condition and add these repository secrets:
 
 - `INSTAGRAMACCESSTOKEN`
