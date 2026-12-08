@@ -1,5 +1,5 @@
 // AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
-// Updated: 2026-08-31T23:00:58.807Z
+// Updated: 2026-10-30T06:10:32.402Z
 
 const MENU_DATA = {
     "activities": {
@@ -378,56 +378,16 @@ const MENU_DATA = {
 };
 
 const ANNOUNCEMENTS_DATA = {
-    "text": "Come to Gary's before we close on September 13th!!",
+    "text": "Closed for the season. See you next SUMMER!!",
     "startDate": "8/31/2026",
-    "endDate": "9/30/2026"
+    "endDate": "5/16/2027"
 };
 
 const HOURS_DATA = {
     "regular": [
         {
-            "day": "Sunday",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Monday",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Tuesday",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Wednesday",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Thursday",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Friday",
-            "open": "11:00 AM",
-            "close": "6:00 PM"
-        },
-        {
-            "day": "Saturday",
-            "open": "8:00 PM",
-            "close": "11:00 PM"
-        },
-        {
-            "day": "Labor Day",
-            "open": "11:00 AM",
-            "close": "8:00 PM"
-        },
-        {
-            "day": "Zipline Hours (Sun-Fri)",
-            "open": "1:00 PM",
+            "day": "Reservations Call Business #",
+            "open": "12:00 PM",
             "close": "6:00 PM"
         }
     ],
@@ -437,5 +397,5 @@ const HOURS_DATA = {
 
 const SEASON_DATA = {
     "openDate": "5/17/2026",
-    "closeDate": "9/14/2026"
+    "closeDate": "10/17/2026"
 };

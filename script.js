@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const isWithinSeason = () => {
+        if (typeof SEASON_DATA === 'undefined' || !SEASON_DATA) return true;
+        const openDate = new Date(SEASON_DATA.openDate);
+        const closeDate = new Date(SEASON_DATA.closeDate);
+        closeDate.setHours(23, 59, 59, 999);
+        if (Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime())) return false;
+        const now = new Date();
+        return now >= openDate && now <= closeDate;
+    };
+
     // Mobile Navigation Toggle
     const menuToggle = document.querySelector('.mobile-menu-toggle');
     const nav = document.getElementById('main-nav');
@@ -128,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const starIcon = isPopular ? `<span class="star-wrapper"><i class="ph ph-fill ph-star" style="color: var(--secondary-color); margin-left: 5px;" title="Fan Favorite"></i></span>` : '';
 
                     let ziplineHoursHtml = '';
-                    if (item.name.toLowerCase() === 'zipline' && typeof HOURS_DATA !== 'undefined' && HOURS_DATA.zipline && HOURS_DATA.zipline.length > 0) {
+                    if (item.name.toLowerCase() === 'zipline' && isWithinSeason() && typeof HOURS_DATA !== 'undefined' && HOURS_DATA.zipline && HOURS_DATA.zipline.length > 0) {
                         ziplineHoursHtml = `<div class="zipline-hours-container">`;
                         HOURS_DATA.zipline.forEach(entry => {
                             let dayLabel = entry.day;
@@ -273,7 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof ANNOUNCEMENTS_DATA !== 'undefined' && ANNOUNCEMENTS_DATA) {
             const start = new Date(ANNOUNCEMENTS_DATA.startDate);
             const end = new Date(ANNOUNCEMENTS_DATA.endDate);
-            if (now >= start && now <= end) {
+            end.setHours(23, 59, 59, 999);
+            if (!Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && now >= start && now <= end) {
                 activeAnnouncement = ANNOUNCEMENTS_DATA.text;
             }
         }
@@ -282,10 +293,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!activeAnnouncement && typeof SEASON_DATA !== 'undefined' && SEASON_DATA) {
             const openDate = new Date(SEASON_DATA.openDate);
             const closeDate = new Date(SEASON_DATA.closeDate);
+            closeDate.setHours(23, 59, 59, 999);
             
             if (now < openDate) {
                 const openStr = openDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                activeAnnouncement = `Closed for the season. Join us for our 2026 opening on ${openStr}!`;
+                activeAnnouncement = `Closed for the season. Join us for our ${openDate.getFullYear()} opening on ${openStr}!`;
             } else if (now > closeDate) {
                 activeAnnouncement = "Closed for the season. See you next year!";
             }
@@ -321,6 +333,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderHours() {
         const footerHoursContainer = document.getElementById('footer-hours-container');
         if (typeof HOURS_DATA === 'undefined' || !HOURS_DATA || !footerHoursContainer) return;
+
+        // The sheet's season dates decide whether regular hours are relevant.
+        if (typeof SEASON_DATA !== 'undefined' && SEASON_DATA && SEASON_DATA.closeDate) {
+            const closeDate = new Date(SEASON_DATA.closeDate);
+            closeDate.setHours(23, 59, 59, 999);
+            if (!Number.isNaN(closeDate.getTime()) && new Date() > closeDate) {
+                const ended = closeDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                // Keep off-season phone and reservation hours from the sheet, but hide visit hours.
+                const reservationHours = (HOURS_DATA.regular || []).filter(entry => /reservation|call|office|business/i.test(entry.day));
+                const reservationHtml = reservationHours.map(entry => {
+                    const time = entry.open === 'Closed' ? 'Closed' : `${entry.open} - ${entry.close}`;
+                    return `<li><span class="day">${entry.day}:</span> <span class="time">${time}</span></li>`;
+                }).join('');
+                footerHoursContainer.innerHTML = `<p class="season-ended-date">The season ended ${ended}.</p>${reservationHtml ? `<ul class="hours-list compact">${reservationHtml}</ul>` : ''}`;
+                const hoursNote = footerHoursContainer.nextElementSibling;
+                if (hoursNote && hoursNote.tagName === 'P') {
+                    hoursNote.textContent = reservationHtml ? 'The resort is closed for the season. Call before making a trip.' : 'Next season’s dates and hours will appear here when announced.';
+                }
+                return;
+            }
+        }
         
         const groupEntries = (entries) => {
             if (!entries || entries.length === 0) return [];
@@ -349,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const closeDate = new Date(SEASON_DATA.closeDate);
             const openStr = openDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
             const closeStr = closeDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            hoursHtml += `<li class="season-dates"><span class="day">2026 Season:</span> <span class="time">${openStr} - ${closeStr}</span></li>`;
+            hoursHtml += `<li class="season-dates"><span class="day">${closeDate.getFullYear()} Season:</span> <span class="time">${openStr} - ${closeStr}</span></li>`;
         }
 
         regularGroups.forEach(g => {
@@ -397,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (now > closeDate) {
             title.innerHTML = 'Closed for the season.<br>See you next summer.';
             copy.textContent = 'Thanks for another wonderful season at Gary’s. We look forward to welcoming everyone back next summer.';
-            hoursLabel.textContent = 'Regular in-season hours';
+            hoursLabel.textContent = 'Season update';
             document.body.classList.add('season-closed');
         } else {
             title.innerHTML = 'A summer day<br>well spent.';
@@ -409,15 +442,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderSeasonContext();
 
-    // Safari Overscroll "Backing Blocks" Implementation
-    // Creates fixed blocks behind the content to handle top/bottom spill colors
+    // Safari overscroll backing colors match the announcement and footer.
     const topBacking = document.createElement('div');
     topBacking.id = 'overscroll-top-backing';
-    topBacking.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:50vh; background:var(--secondary-color); z-index:-10; pointer-events:none;';
+    topBacking.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:50vh; background:var(--gold); z-index:-10; pointer-events:none;';
     
     const bottomBacking = document.createElement('div');
     bottomBacking.id = 'overscroll-bottom-backing';
-    bottomBacking.style.cssText = 'position:fixed; bottom:0; left:0; width:100%; height:50vh; background:var(--primary-color); z-index:-10; pointer-events:none;';
+    bottomBacking.style.cssText = 'position:fixed; bottom:0; left:0; width:100%; height:50vh; background:#102712; z-index:-10; pointer-events:none;';
     
     document.body.prepend(topBacking);
     document.body.prepend(bottomBacking);
@@ -457,7 +489,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return `${hours.toString().padStart(2, '0')}:${minutes}`;
         };
 
-        const spec = HOURS_DATA.regular.map(entry => {
+        const weekdays = new Set(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
+        const spec = isWithinSeason() ? (HOURS_DATA.regular || []).map(entry => {
+            if (!weekdays.has(entry.day)) return null;
             const opens = formatToISO(entry.open);
             const closes = formatToISO(entry.close);
             
@@ -469,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "opens": opens,
                 "closes": closes
             };
-        }).filter(item => item !== null);
+        }).filter(item => item !== null) : [];
 
         const jsonLd = {
             "@context": "https://schema.org",
@@ -486,9 +520,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 "addressRegion": "PA",
                 "postalCode": "16915",
                 "addressCountry": "US"
-            },
-            "openingHoursSpecification": spec
+            }
         };
+
+        if (spec.length > 0) jsonLd.openingHoursSpecification = spec;
 
         const script = document.createElement('script');
         script.type = 'application/ld+json';

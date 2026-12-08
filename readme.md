@@ -1,6 +1,6 @@
 # Gary's Family Resort Preview Site
 
-This folder is a complete, deployable static website. Copy the contents of this folder into the root of a new repository.
+This folder is a complete, deployable static website. Copy the contents of this folder, including the hidden `.github` directory, into the root of a repository.
 
 ## Included pages
 
@@ -27,7 +27,7 @@ Before publishing, point the DNS records for `davisiantech.com` to the selected 
 
 ## Menu, announcement, and hours updates
 
-The file `.github/workflows/menu-refresh.yml` checks Gary's published Google Sheet every 30 minutes and updates:
+The file `.github/workflows/menu-refresh.yml` checks the same published Google Sheet as Gary's current site every 30 minutes and updates:
 
 - Menu items and prices
 - Announcement text and dates
@@ -39,18 +39,28 @@ For GitHub Actions to commit those updates, enable read and write workflow permi
 
 `Settings > Actions > General > Workflow permissions`
 
-The current published data is already included in `assets/js/menu_data.js`, so the site works immediately even before the workflow runs.
+The latest verified Google Sheet snapshot is included in `assets/js/menu_data.js`, so the site works immediately even before the workflow runs. The site reads the generated local file, not Google Sheets directly in the visitor's browser. To confirm a deployment is staying current, check that `Refresh Menu Data` appears and succeeds in that repository's GitHub Actions tab. A copied folder alone does not activate the workflow until `.github` is committed at the repository root.
 
 ## Instagram updates
 
-The current Instagram images and feed data are included. Automatic Instagram updates are optional.
+The current Instagram images and feed data are included. The hourly workflow has two paths:
 
-To enable them, add these repository secrets:
+- In the `davisiantech/davisiantechwebsite` preview repository, it mirrors the public feed and image assets already published by Gary's current site. No Instagram secret is required in the preview.
+- In the `garysputtergolf/garyswebsite` production repository, it uses the same Instagram Graph API script and secrets as the current site.
+
+For a different production repository using direct Instagram updates, adapt the workflow's repository condition and add these repository secrets:
 
 - `INSTAGRAMACCESSTOKEN`
 - `GH_PAT`
 
-Then enable the workflow in `.github/workflows/instagram-refresh.yml`. Without those secrets, leave that workflow disabled and the included images will continue to display.
+The preview's Instagram feed follows the current site, so its updates depend on the current site's Instagram workflow continuing to run. After moving the redesign to production, verify that `Refresh Instagram Feed` succeeds with the existing repository secrets.
+
+## Production move checklist
+
+1. Copy the contents of this folder, including `.github`, into the production repository root. Preserve the production repository's existing Actions secrets and write permissions.
+2. Replace the `davisiantech.com` canonical, social-sharing, sitemap, robots, and `CNAME` settings with the production domain before publishing. Those values intentionally still point to the preview domain here.
+3. Verify that both refresh workflows run successfully, and compare the generated menu, announcement, hours, and Instagram feed with the Google Sheet and current Instagram account.
+4. Check booking, phone, email, map, navigation, and privacy-policy links on the published domain.
 
 ## Local preview
 
