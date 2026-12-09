@@ -29,12 +29,25 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.querySelector('.theme-picker');
+    const menu = picker.closest('details');
+    const trigger = menu.querySelector('summary');
     const themeAssets = document.querySelectorAll('[data-scheme]');
     const wordmark = document.querySelector('.brand img');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     applyTheme(themeAssets);
     picker.querySelector(`input[value="${theme}"]`).checked = true;
-    picker.hidden = false;
+    menu.hidden = false;
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        trigger.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
 
     picker.addEventListener('change', (event) => {
       theme = event.target.value;
