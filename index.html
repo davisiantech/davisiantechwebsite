@@ -3,164 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Little Willow Campground in Lisman, Alabama. Full-hookup RV sites, with tent camping planned.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#27294d">
   <title>Little Willow Campground | Lisman, Alabama</title>
-  <link rel="icon" href="assets/little-willow/little-willow-favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" href="assets/little-willow/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/little-willow/styles.css?v=brand">
-  <script src="assets/little-willow/site.js" defer></script>
+  <meta name="description" content="Full-hookup RV camping in Lisman, Alabama. About 7½ acres in rural Choctaw County, open year-round. Tent sites planned.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131e25">
+  <link rel="icon" href="assets/little-willow/little-willow-favicon.svg?v=field-guide-dark" type="image/svg+xml">
+  <link rel="preload" href="assets/little-willow/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/little-willow/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/little-willow/styles.css?v=field-guide-dark">
+  <script src="assets/little-willow/site.js?v=field-guide-dark" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="frame header-inner">
-      <a class="wordmark" href="#main" aria-label="Little Willow Campground home"><img src="assets/little-willow/little-willow-wordmark.svg" width="1120" height="290" alt=""></a>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Little Willow Campground home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-wordmark-dark.svg?v=field-guide-dark">
+          <img src="assets/little-willow/little-willow-wordmark.svg?v=field-guide-dark" width="1120" height="290" alt="Little Willow Campground">
+        </picture>
+      </a>
       <nav aria-label="Main navigation">
-        <a href="#look-around">Look around</a>
-        <a href="#camping">Camping</a>
-        <a href="#story">Our story</a>
-        <a class="nav-accent" href="#reservations">Reservations</a>
+        <a class="nav-opt" href="#camping">Camping</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#getting-here">Getting here</a>
+        <a class="nav-pill" href="#reservations">Reservations</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="postcard" aria-labelledby="title">
-      <div class="frame postcard-inner">
-        <div class="postcard-copy">
-          <h1 id="title"><img class="hero-logo" src="assets/little-willow/little-willow-logo.svg" width="1222" height="1018" alt="Little Willow Campground LLC" fetchpriority="high"></h1>
-          <p>Full-hookup RV camping in Lisman, Alabama. Tent sites are planned.</p>
-          <a class="postcard-action" href="#look-around">See the campground</a>
-        </div>
-        <figure class="postcard-portrait">
-          <div class="portrait-frame">
-            <img src="assets/little-willow/willow.jpg" width="760" height="760" alt="Willow standing in the creek shallows" fetchpriority="high">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Lisman, Alabama</p>
+          <h1 id="hero-title">RV camping in rural Choctaw County</h1>
+          <p class="lead">Full-hookup sites on County Road 7, open year-round.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#camping">See camping options</a>
+            <a class="text-link" href="#getting-here">Getting here</a>
           </div>
-          <figcaption><a href="#story">Willow, our namesake</a></figcaption>
+        </div>
+
+        <figure class="frame hero-frame">
+          <img src="assets/little-willow/campsite-lane.webp" width="1200" height="600" alt="RVs parked along Little Willow’s gravel campground lane" fetchpriority="high">
+          <figcaption>Little Willow Campground, Lisman, Alabama</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="opening" id="look-around" aria-labelledby="tour-heading">
-      <div class="frame">
-        <div class="opening-heading">
-          <div>
-            <h2 id="tour-heading">Around the campground</h2>
-            <p>About 7½ acres in rural Choctaw County.</p>
-          </div>
-          <a href="#directions">Find us on County Road 7</a>
-        </div>
 
-        <div class="tour">
-          <figure class="tour-view">
-            <a class="photo-link" href="assets/little-willow/campsite-lane.webp">
-              <img src="assets/little-willow/campsite-lane.webp" width="1200" height="600" alt="RVs parked along Little Willow’s gravel campground lane" loading="lazy">
-              <span class="enlarge" aria-hidden="true">Enlarge photo</span>
-            </a>
-            <figcaption aria-live="polite">Along the campground lane</figcaption>
-          </figure>
-          <div class="tour-panel" hidden>
-            <p class="tour-title">Choose a view</p>
-            <div class="tour-controls">
-              <button type="button" aria-pressed="true" data-photo-caption="Along the campground lane" data-photo-alt="RVs parked along Little Willow’s gravel campground lane">
-                <img src="assets/little-willow/campsite-lane.webp" alt="" width="120" height="72"><span>Campground lane</span>
-              </button>
-              <button type="button" aria-pressed="false" data-photo-caption="County Road 7 runs along the left side of the photo" data-photo-alt="Aerial view of Little Willow Campground and County Road 7">
-                <img src="assets/little-willow/campground-aerial.webp" alt="" width="120" height="72"><span>From above</span>
-              </button>
-              <button type="button" aria-pressed="false" data-photo-caption="A full-hookup RV site" data-photo-alt="Motorhome beside a grassy RV site at Little Willow">
-                <img src="assets/little-willow/rv-site.webp" alt="" width="120" height="72"><span>At an RV site</span>
-              </button>
+    <!-- Camping -->
+    <section class="stay" id="camping" aria-labelledby="camping-title">
+      <div class="wrap stay-top">
+        <div>
+          <h2 id="camping-title">Camping at Little Willow</h2>
+          <dl class="site-options">
+            <div class="site-option">
+              <dt>RV sites</dt>
+              <dd>Water, sewer and electric at each site. Both 30- and 50-amp service are available.</dd>
             </div>
-          </div>
+            <div class="site-option">
+              <dt>Tent camping <span>Planned</span></dt>
+              <dd>Tent sites are in the works. Details will be posted here as they’re confirmed.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="frame">
+          <img src="assets/little-willow/rv-site.webp" width="739" height="554" alt="Motorhome beside a grassy RV site at Little Willow" loading="lazy">
+          <figcaption>A full-hookup RV site</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- AMENITIES -->
+    <section class="amenities" id="amenities" aria-labelledby="amenities-title">
+      <div class="wrap amenities-grid">
+        <div class="amenities-copy">
+          <h2 id="amenities-title">What’s on the grounds</h2>
+          <ul class="amenity-list">
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.500"/><circle cx="12" cy="13.500" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/></svg></span>
+              <div><strong>Laundry room</strong><span>Washers and dryers on site.</span></div>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V7a3.500 3.500 0 0 1 3.500-3.500H11"/><path d="M8 10.500a5 5 0 0 1 10 0z"/><path d="M10 14v1.500M13 14v3M16 14v1.500M11.500 19v1.500M14.500 19.500V21"/></svg></span>
+              <div><strong>Restroom with a shower</strong><span>Right on the campground.</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="amenity-photos">
+          <figure class="frame">
+            <img src="assets/little-willow/laundry.webp" width="739" height="554" alt="Washers and dryers in the laundry room" loading="lazy">
+            <figcaption>Laundry room</figcaption>
+          </figure>
+          <figure class="frame">
+            <img src="assets/little-willow/shower.webp" width="739" height="986" alt="Restroom with shower" loading="lazy">
+            <figcaption>Shower and restroom</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="frame stay" id="camping" aria-labelledby="camping-title">
-      <div class="stay-copy">
-        <h2 id="camping-title">Camping at Little Willow</h2>
-        <dl class="camping-options">
-          <div>
-            <dt>RV camping</dt>
-            <dd>Full hookups include water, sewer, and electric. Both 30- and 50-amp service are available, and the campground is open year-round.</dd>
-          </div>
-          <div>
-            <dt>Tent camping</dt>
-            <dd>Tent sites are planned. We’ll share details and availability here once they’re confirmed.</dd>
-          </div>
-        </dl>
-        <details class="facilities">
-          <summary>Showers and laundry</summary>
-          <p>There’s a laundry room and a restroom with a shower.</p>
-          <div class="facility-photos">
-            <figure>
-              <a class="photo-link" href="assets/little-willow/laundry.webp"><img src="assets/little-willow/laundry.webp" width="740" height="555" alt="Washers and dryers in the laundry room" loading="lazy"></a>
-              <figcaption>Laundry room</figcaption>
-            </figure>
-            <figure>
-              <a class="photo-link" href="assets/little-willow/shower.webp"><img src="assets/little-willow/shower.webp" width="740" height="987" alt="Restroom with shower" loading="lazy"></a>
-              <figcaption>Shower and restroom</figcaption>
-            </figure>
-          </div>
-        </details>
-      </div>
-      <div class="trip-note">
-        <section id="directions" aria-labelledby="directions-title">
-          <h3 id="directions-title">Getting here</h3>
+    <!-- GETTING HERE -->
+    <section class="here" id="getting-here" aria-labelledby="here-title">
+      <div class="wrap here-grid">
+        <div class="here-copy">
+          <h2 id="here-title">Getting here</h2>
           <address>2550 County Road 7<br>Lisman, AL 36912</address>
-          <p class="arrival-note">The entrance is about a quarter mile south of the County Road 32 junction.</p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2550+County+Road+7%2C+Lisman%2C+AL">Open directions in Google Maps</a>
-          <a class="area-jump" href="#nearby">Things to do nearby</a>
-        </section>
-        <section id="reservations" aria-labelledby="reservations-title">
-          <h3 id="reservations-title">Reservations</h3>
-          <p data-booking-status>Reservation details are coming soon.</p>
-          <a class="booking-button" data-camplife hidden>Book on CampLife</a>
-        </section>
+          <p>The entrance is about a quarter mile south of the County Road 32 junction. We’re on about 7½ acres in rural Choctaw County.</p>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=2550+County+Road+7%2C+Lisman%2C+AL">Open directions in Google Maps</a>
+        </div>
+        <figure class="frame here-frame">
+          <img src="assets/little-willow/campground-aerial.webp" width="739" height="554" alt="Aerial view of Little Willow Campground and County Road 7" loading="lazy">
+          <figcaption>County Road 7 runs along the left side of the photo</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="nearby" id="nearby" aria-labelledby="nearby-title">
-      <div class="frame nearby-inner">
-        <h2 id="nearby-title">Around Choctaw County</h2>
-        <ul class="area-list">
-          <li>
-            <h3><a href="https://www.choctawcountyal.org/local-attractions/">Broadhead Memorial Park</a></h3>
-            <p>In Needham, a creekside trail and picnic areas wrap around an old gristmill and restored log cabin.</p>
-          </li>
-          <li>
-            <h3><a href="https://www.alapark.com/parks/bladon-springs-state-park">Bladon Springs State Park</a></h3>
-            <p>Pack a picnic or walk the wooded trails at the site of a former mineral springs resort.</p>
-          </li>
-          <li>
-            <h3><a href="https://www.fws.gov/locations/choctaw-national-wildlife-refuge">Choctaw National Wildlife Refuge</a></h3>
-            <p>Bring binoculars for birding along the Tombigbee River. Check road access before you go, especially during seasonal flooding.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="story" id="story" aria-labelledby="story-title">
-      <div class="frame story-inner">
-        <div class="story-copy">
-          <h2 id="story-title">The dog behind the name</h2>
-          <p>That’s Willow in the creek photo, looking straight at the camera. She was part of the family long before there was a campground called Little Willow. When her family took over the campground, they named it in her memory.</p>
+    <!-- RESERVATIONS + NEARBY -->
+    <section class="plan" id="reservations" aria-labelledby="res-title">
+      <div class="wrap plan-grid">
+        <div class="res-card">
+          <h2 id="res-title">Reservations</h2>
+          <p data-booking-status>Reservation details and rates are coming soon.</p>
+          <a class="btn btn-primary" data-camplife hidden>Book on CampLife</a>
+        </div>
+        <div class="nearby">
+          <h2>Nearby in Choctaw County</h2>
+          <ul>
+            <li>
+              <a href="https://www.choctawcountyal.org/local-attractions/">Broadhead Memorial Park</a>
+              <span>In Needham, a creekside trail and picnic areas wrap around an old gristmill and restored log cabin.</span>
+            </li>
+            <li>
+              <a href="https://www.alapark.com/parks/bladon-springs-state-park">Bladon Springs State Park</a>
+              <span>Pack a picnic or walk the wooded trails at the site of a former mineral springs resort.</span>
+            </li>
+            <li>
+              <a href="https://www.fws.gov/locations/choctaw-national-wildlife-refuge">Choctaw National Wildlife Refuge</a>
+              <span>Bring binoculars for birding along the Tombigbee River. Check road access before you go, especially during seasonal flooding.</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="frame footer-inner">
-    <img class="footer-plaque" src="assets/little-willow/little-willow-name-plaque.svg" width="1215" height="440" alt="Little Willow Campground LLC" loading="lazy">
-    <div class="footer-links"><a href="#nearby">Around Choctaw County</a><a href="#main">Back to top</a></div>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <picture class="footer-logo">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-logo-dark.svg?v=field-guide-dark">
+        <img src="assets/little-willow/little-willow-logo.svg?v=field-guide-dark" width="1222" height="1018" alt="Little Willow Campground LLC" loading="lazy">
+      </picture>
+      <div class="footer-info">
+        <address>2550 County Road 7<br>Lisman, AL 36912</address>
+        <p class="footer-links"><a href="#camping">Camping</a> <a href="#amenities">Amenities</a> <a href="#getting-here">Getting here</a> <a href="#top">Back to top</a></p>
+      </div>
+      <figure class="willow-note">
+        <img src="assets/little-willow/willow.jpg" width="760" height="760" alt="Willow standing in the creek shallows" loading="lazy">
+        <figcaption>Willow was part of the family. When her family took over the campground, they named it in her memory.</figcaption>
+      </figure>
+    </div>
   </footer>
-
-  <dialog class="photo-dialog" aria-labelledby="photo-caption">
-    <form method="dialog"><button type="submit">Close photo</button></form>
-    <figure><img alt=""><figcaption id="photo-caption"></figcaption></figure>
-  </dialog>
 </body>
 </html>
