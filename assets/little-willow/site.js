@@ -11,14 +11,29 @@ if (campLifeBookingUrl) {
     'Check availability and book through CampLife.';
 }
 
-const reservations = document.querySelector('#reservations');
+const tour = document.querySelector('.tour');
+const tourPanel = tour.querySelector('.tour-panel');
+const tourLink = tour.querySelector('.photo-link');
+const tourImage = tourLink.querySelector('img');
+const tourCaption = tour.querySelector('figcaption');
+const tourControls = tour.querySelectorAll('[data-photo-caption]');
 
-function openReservationsFromLink() {
-  if (location.hash === '#reservations') reservations.open = true;
+for (const control of tourControls) {
+  control.addEventListener('click', () => {
+    if (control.getAttribute('aria-pressed') === 'true') return;
+
+    const source = control.querySelector('img').src;
+    tourLink.href = source;
+    tourImage.src = source;
+    tourImage.alt = control.dataset.photoAlt;
+    tourCaption.textContent = control.dataset.photoCaption;
+
+    tour.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    control.setAttribute('aria-pressed', 'true');
+  });
 }
 
-window.addEventListener('hashchange', openReservationsFromLink);
-openReservationsFromLink();
+tourPanel.hidden = false;
 
 const photoDialog = document.querySelector('.photo-dialog');
 
