@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Young Serif";
-  src: url("fonts/young-serif-latin.woff2") format("woff2");
+  src: url("assets/fonts/young-serif-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,38 +8,35 @@
 
 @font-face {
   font-family: Karla;
-  src: url("fonts/karla-latin.woff2") format("woff2");
+  src: url("assets/fonts/karla-latin.woff2") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  color-scheme: light;
-  --surface: #fff;
-  --wash: #e9f1f4;
-  --ink: #213b48;
-  --muted: #4c626d;
-  --accent: #2b6371;
-  --rule: #c2d3d9;
-  --directions: #213b48;
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #131e25);
+  --wash: light-dark(#e9f1f4, #1c2b34);
+  --ink: light-dark(#213b48, #e7f2f6);
+  --muted: light-dark(#4c626d, #b0c6d0);
+  --accent: light-dark(#2b6371, #a3d4e3);
+  --rule: light-dark(#c2d3d9, #49616d);
+  --directions: light-dark(#213b48, #263e4b);
   --on-directions: #fff;
   --directions-muted: #e9f1f4;
   --heading: "Young Serif", Georgia, "Times New Roman", serif;
   --body: Karla, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface: #131e25;
-    --wash: #1c2b34;
-    --ink: #e7f2f6;
-    --muted: #b0c6d0;
-    --accent: #a3d4e3;
-    --rule: #49616d;
-    --directions: #263e4b;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+::view-transition { pointer-events: none; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: ease-in-out;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,10 +53,38 @@ address { font-style: normal; }
 .skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; transform: translateY(-180%); padding: .5rem .85rem; background: var(--surface); }
 .skip:focus { transform: translateY(0); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .site-header { background: var(--surface); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.6rem; min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--rule); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem clamp(.8rem, 2vw, 1.6rem); min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--rule); }
 .brand { display: block; width: clamp(9.25rem, 17vw, 12.4rem); }
+.theme-picker {
+  display: inline-flex;
+  flex: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+}
+.theme-picker label { position: relative; cursor: pointer; }
+.theme-icon {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 50%;
+}
+.theme-icon svg { width: 1.13rem; height: 1.13rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.theme-picker label:hover .theme-icon { background: var(--surface); color: var(--ink); }
+.theme-picker input:checked + .theme-icon { background: var(--ink); color: var(--surface); }
+.theme-picker input:focus-visible + .theme-icon { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .theme-picker input:checked + .theme-icon { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+.header-inner nav { margin-inline-start: auto; }
 nav { display: flex; align-items: center; gap: .25rem clamp(.65rem, 2.8vw, 1.9rem); flex-wrap: wrap; font-size: .98rem; font-weight: 700; }
 nav a { text-decoration: none; padding-block: .25rem; }
 nav a:hover { text-decoration: underline; }
@@ -131,8 +156,10 @@ nav .nav-pill { padding: .38rem .8rem; border: 1px solid var(--rule); border-rad
   .footer-grid { grid-template-columns: auto minmax(0,1fr); }
   .willow-note { grid-column: 1 / -1; }
 }
-@media (max-width: 33rem) {
+@media (max-width: 49rem) {
   .header-inner nav { width: 100%; justify-content: space-between; font-size: .91rem; column-gap: .3rem; }
+}
+@media (max-width: 33rem) {
   nav .nav-pill { padding-inline: .45rem; }
   .footer-grid { grid-template-columns: minmax(0,1fr); }
 }

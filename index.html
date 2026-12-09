@@ -7,12 +7,13 @@
   <meta name="description" content="Full-hookup RV camping in Lisman, Alabama. About 7½ acres in rural Choctaw County, open year-round. Tent sites planned.">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131e25">
+  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#131e25">
+  <script src="assets/little-willow/theme.js?v=theme-control"></script>
   <link rel="icon" href="assets/little-willow/little-willow-favicon.svg?v=field-guide-dark" type="image/svg+xml">
   <link rel="preload" href="assets/little-willow/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/little-willow/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/little-willow/styles.css?v=field-guide-dark">
+  <link rel="stylesheet" href="assets/little-willow/styles.css?v=theme-control">
   <script src="assets/little-willow/site.js?v=field-guide-dark" defer></script>
 </head>
 <body>
@@ -22,10 +23,31 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Little Willow Campground home">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-wordmark-dark.svg?v=field-guide-dark">
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-wordmark-dark.svg?v=field-guide-dark">
           <img src="assets/little-willow/little-willow-wordmark.svg?v=field-guide-dark" width="1120" height="290" alt="Little Willow Campground">
         </picture>
       </a>
+      <fieldset class="theme-picker" hidden>
+        <legend class="visually-hidden">Color theme</legend>
+        <label title="Light">
+          <input class="visually-hidden" type="radio" name="theme" value="light" aria-label="Light">
+          <span class="theme-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </span>
+        </label>
+        <label title="Follow device settings">
+          <input class="visually-hidden" type="radio" name="theme" value="system" aria-label="System" checked>
+          <span class="theme-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+          </span>
+        </label>
+        <label title="Dark">
+          <input class="visually-hidden" type="radio" name="theme" value="dark" aria-label="Dark">
+          <span class="theme-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.2A9 9 0 0 1 8.8 3.2a9 9 0 1 0 12 12Z"/></svg>
+          </span>
+        </label>
+      </fieldset>
       <nav aria-label="Main navigation">
         <a class="nav-opt" href="#camping">Camping</a>
         <a href="#amenities">Amenities</a>
@@ -157,7 +179,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <picture class="footer-logo">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-logo-dark.svg?v=field-guide-dark">
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="assets/little-willow/little-willow-logo-dark.svg?v=field-guide-dark">
         <img src="assets/little-willow/little-willow-logo.svg?v=field-guide-dark" width="1222" height="1018" alt="Little Willow Campground LLC" loading="lazy">
       </picture>
       <div class="footer-info">
